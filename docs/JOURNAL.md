@@ -3,7 +3,7 @@
 Running record, written as things happen. Source for the one-page AI log and decision log.
 
 ## Current state
-Checkpoint C approved and tagged. Checkpoint D (manager view) deployed and verified. Approved by the owner on 2026-12-23. A UI redesign based on Google Stitch concepts was verified locally and approved by the owner on 2026-12-23; merge, deploy and Checkpoint E (review, mobile and persistence QA) are in progress.
+Checkpoint D approved and tagged. The UI redesign was approved by the owner on 2026-12-23, merged and deployed. Checkpoint E is complete and deployed (`dc3d2bf`), waiting for owner review; see `docs/CHECKPOINT_E.md`. Next: Checkpoint F (README, AI log, decision log, transcripts, video).
 
 ## Before the window
 The track choice, preferred stack and a rough time plan were discussed with an AI assistant and kept in
@@ -18,6 +18,7 @@ private notes. No repository or code existed. The workspace held only those note
 | 12-23, afternoon | Claude Code desktop, Claude Sonnet 5.6; one `web-fetch` subagent | Checkpoint C; rereading the challenge spec |
 | 12-23, evening | Google Stitch (used by the owner) | Four screen concepts and a design system, exported as a zip |
 | 12-23, after Checkpoint D | Claude Code desktop, Claude Sonnet 5.6 | UI redesign from the Stitch concepts |
+| 12-23, after UI approval | Claude Code desktop, Claude Sonnet 5.6, no subagents | Deploy and Checkpoint E |
 
 ## Log (2026-12-23, CST)
 - 09:45 Build window starts (declared by owner).
@@ -104,12 +105,18 @@ private notes. No repository or code existed. The workspace held only those note
 - Screenshots in `docs/ui-review/`, compared by eye with the Stitch screens.
 - Not checked: production, persistence after a redeploy, a real phone, other browsers, screen reader, measured contrast, submitting an offer, close, fall-through or revive through the new panel.
 
+### Checkpoint E
+- Owner approved the redesign and asked for commit, merge, deploy and Checkpoint E.
+- UI commits `395b4b8`, `ca477d8`, then fixes `dc3d2bf`. Each was confirmed live through `/api/status`.
+- Full results, fixes and unchecked items: `docs/CHECKPOINT_E.md`.
+
 ### Limitations after C
 - The open deal and demo user are not in the URL: a reload returns to Daniel's Today list, and the phone's back button leaves the app.
 - No pagination; history loads in full.
 - No API tests in `dotnet test`; endpoint behaviour was checked by the script run only.
 
 ## AI mistakes caught
+- UI review reported that focus stayed in the deal panel, having tested only opening and closing. Checkpoint E found it dropped out after every save.
 - UI: the first panel re-created its Close button when the deal loaded, so keyboard focus fell out of the dialog. Found by checking the focused element in the browser; the build had passed.
 - UI: on a phone the manager's pipeline total broke in the middle of the number, and the Today rows had ragged columns on desktop. Both seen only in rendered screenshots.
 - The first 409 message said "Reload and try again" although the screen had already reloaded itself. Seen in the browser check, reworded.
