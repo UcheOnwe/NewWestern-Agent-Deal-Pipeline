@@ -3,7 +3,7 @@
 Running record, written as things happen. Source for the one-page AI log and decision log.
 
 ## Current state
-Checkpoint B: foundation built and verified locally. Not yet pushed or deployed (needs GitHub repo, Neon and Render). Next: deploy, then Checkpoint C (agent workflow).
+Checkpoint B: foundation built and verified locally. Pushed to a private GitHub repo; not yet deployed (needs Neon and Render). Next: deploy, then Checkpoint C (agent workflow).
 
 ## Before the window
 The track choice, preferred stack and a rough time plan were discussed with an AI assistant and kept in
@@ -31,6 +31,7 @@ private notes. No repository or code existed. The workspace held only those note
 - 12-23 Seed invents a second agent (Jordan) and fixed per-deal stages and dates; property values come unchanged from the official file.
 - 12-23 Local database on port 5439 with no password, bound to this machine only (5433 was taken).
 - 12-23 `/healthz` skips the database so health checks do not keep Neon awake.
+- 12-23 Owner chose a private GitHub repo for now; it must be made public or shared before submission.
 
 ## Verification
 - Official `properties.json` (30 records) and templates downloaded; tests import it and check P001 values.
