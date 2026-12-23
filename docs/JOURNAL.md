@@ -3,7 +3,7 @@
 Running record, written as things happen. Source for the one-page AI log and decision log.
 
 ## Current state
-Checkpoint C approved and tagged. Checkpoint D (manager view) deployed and verified. Approved by the owner on 2026-12-23. Next: Checkpoint E (review, mobile and persistence QA).
+Checkpoint C approved and tagged. Checkpoint D (manager view) deployed and verified. Approved by the owner on 2026-12-23. A UI redesign based on Google Stitch concepts was verified locally and approved by the owner on 2026-12-23; merge, deploy and Checkpoint E (review, mobile and persistence QA) are in progress.
 
 ## Before the window
 The track choice, preferred stack and a rough time plan were discussed with an AI assistant and kept in
@@ -16,6 +16,8 @@ private notes. No repository or code existed. The workspace held only those note
 | 12-23, 09:52 to 09:54 | Two `web-fetch` subagents | Reading the challenge repo; Render and Neon free-tier pages |
 | 12-23, after plan approval | Claude Code desktop, Claude Sonnet 5.6, medium effort | Checkpoint B |
 | 12-23, afternoon | Claude Code desktop, Claude Sonnet 5.6; one `web-fetch` subagent | Checkpoint C; rereading the challenge spec |
+| 12-23, evening | Google Stitch (used by the owner) | Four screen concepts and a design system, exported as a zip |
+| 12-23, after Checkpoint D | Claude Code desktop, Claude Sonnet 5.6 | UI redesign from the Stitch concepts |
 
 ## Log (2026-12-23, CST)
 - 09:45 Build window starts (declared by owner).
@@ -46,6 +48,13 @@ private notes. No repository or code existed. The workspace held only those note
 
 - 12-23 D: totals are computed in `Domain/PipelineSummary` and served by `GET /api/pipeline`, manager only. Empty stages are listed; Closed and Fell Through are shown but left out of totals.
 - 12-23 D, interpretation by the assistant, for owner review: the manager's list is every Act now or Watch deal (overdue, no next step, stale or stuck), not only deals past the stuck limit.
+
+- 12-23 UI: Stitch output is a visual reference only. Its HTML (Tailwind CDN, Material Symbols, mock data) was not reused; the export stays outside the repository.
+- 12-23 UI: no new packages or framework change. Plain CSS with shared tokens; deal details uses the native `<dialog>` element. shadcn/ui would have required Tailwind, and nothing needed an icon set.
+- 12-23 UI: the three Stitch fonts load from Google Fonts, with system fallbacks. Trade-off: visitors' browsers make a request to Google.
+- 12-23 UI: one deal-row markup for Today, Pipeline and the manager list; CSS decides between stacked and column layouts, so the whole row stays one button.
+- 12-23 UI, deviations from the concepts: no New Deal, Log Call, Flag, Complete, search or filters, deal codes, phone, lead source or timed due dates (no such data or feature; search is a stretch item in the plan). Real stage names replace the invented ones. No Upcoming table (the API's morning list ends at due today). No share-of-pipeline, average or active-volume figures (totals stay computed on the server). Note and next step remain two forms because they are two endpoints.
+- 12-23 UI, further deviations: the details panel is modal over a dimmed list rather than beside a narrowed table; on phones the two views are tabs, not a drawer menu; stage labels are neutral so that colour means attention only; light theme only.
 
 ## Verification
 - Connection string fix: 15 tests pass; container started from a URI against local PostgreSQL, `/healthz` ok, 30 deals.
@@ -85,12 +94,24 @@ private notes. No repository or code existed. The workspace held only those note
 - Browser at 375 px as manager: table inside the viewport, 12 flagged cards, history opens with no forms, All deals shows 30. No console errors.
 - Production (`08d39ed`): overview totals matched the live deal list (24 open, $5,027,500, 12 flagged); agent 403, no user 400, manager 200; manager screen showed the table and 12 flagged cards; deal 15's history unchanged.
 
+### UI redesign (local, not deployed)
+- `dotnet test`: 108 passed. `npm run build` passed. No backend, API or database file changed.
+- Browser at 1280 px against local PostgreSQL: added a note, saved a next step, moved a deal; history showed all three. A move from an outdated panel was refused with the 409 message and added no history. The changes were still there after an app restart.
+- Forms opened (not submitted) for Evaluating, Negotiating, Under contract, Closed and Fell through: required fields matched the rules.
+- Manager: stage rows and totals matched `/api/pipeline` (24 open, $4,963,500, 11 flagged, local data); deal panel had no forms; manager write 403; other agent's deal 404.
+- Keyboard focus: moves into the panel, stays after loading, returns to the row on close. Escape closes it.
+- 375 px: no horizontal scroll on Today, Pipeline, details or manager; no control under 44 px on the agent screens checked.
+- Screenshots in `docs/ui-review/`, compared by eye with the Stitch screens.
+- Not checked: production, persistence after a redeploy, a real phone, other browsers, screen reader, measured contrast, submitting an offer, close, fall-through or revive through the new panel.
+
 ### Limitations after C
 - The open deal and demo user are not in the URL: a reload returns to Daniel's Today list, and the phone's back button leaves the app.
 - No pagination; history loads in full.
 - No API tests in `dotnet test`; endpoint behaviour was checked by the script run only.
 
 ## AI mistakes caught
+- UI: the first panel re-created its Close button when the deal loaded, so keyboard focus fell out of the dialog. Found by checking the focused element in the browser; the build had passed.
+- UI: on a phone the manager's pipeline total broke in the middle of the number, and the Today rows had ragged columns on desktop. Both seen only in rendered screenshots.
 - The first 409 message said "Reload and try again" although the screen had already reloaded itself. Seen in the browser check, reworded.
 - Read configuration only as `Host=...` and told the owner to use that form, without handling the `postgresql://` URI that Neon shows by default. The first deploy crashed. Local tests used only the `Host=...` form, so they missed it.
 - Added the Npgsql EF package without a version; it resolved to 11.0.0, which needs .NET 11. Restore failed; pinned to 10.x.
