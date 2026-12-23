@@ -3,7 +3,7 @@
 Running record, written as things happen. Source for the one-page AI log and decision log.
 
 ## Current state
-Checkpoint C approved and tagged. Checkpoint D (manager view) deployed and verified. The owner approved deploying it; the checkpoint itself is not yet tagged. Next: Checkpoint E (review, mobile and persistence QA).
+Checkpoint C approved and tagged. Checkpoint D (manager view) deployed and verified. Approved by the owner on 2026-12-23. Next: Checkpoint E (review, mobile and persistence QA).
 
 ## Before the window
 The track choice, preferred stack and a rough time plan were discussed with an AI assistant and kept in
