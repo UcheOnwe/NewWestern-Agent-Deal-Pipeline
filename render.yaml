@@ -3,6 +3,7 @@ services:
     name: deal-pipeline
     runtime: docker
     plan: free
+    region: ohio
     branch: main
     healthCheckPath: /healthz
     envVars:
