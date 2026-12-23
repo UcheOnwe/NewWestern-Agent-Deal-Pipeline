@@ -68,6 +68,11 @@ private notes. No repository or code existed. The workspace held only those note
 - Commit `5510f71` confirmed live through `/api/status`; database connected, 3 agents, 30 properties, 30 deals.
 - Refused on production with no history change: other agent 404, manager 403, skipping to Closed 400, missing next step 400.
 - Deal 15 (8074 Cedar Ave, synthetic): added a note, set a next step, moved Negotiating to Under Contract. Still shown in the live UI after a page reload.
+- Redeploy: after commit `627e080` went live, deal 15's full detail matched the copy saved before the redeploy.
+
+### Security check (C)
+- The Render plugin's MCP server is installed but not authenticated, so it is not operational. No Render logs were read.
+- The first failed deploy may have logged the database password: the local reproduction showed it in the exception message when the URI has a query string, which Neon's copied string normally does. Unconfirmed. Rotation is proposed and waits for the owner.
 
 ### Limitations after C
 - The open deal and demo user are not in the URL: a reload returns to Daniel's Today list, and the phone's back button leaves the app.
