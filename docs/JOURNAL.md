@@ -3,7 +3,7 @@
 Running record, written as things happen. Source for the one-page AI log and decision log.
 
 ## Current state
-Checkpoint C (agent workflow) implemented, deployed and approved by the owner on 2026-12-23. Next: Checkpoint D (manager view), not started.
+Checkpoint C approved and tagged. Checkpoint D (manager view) built and verified locally on `feat/manager-view`; not committed or deployed, awaiting owner review.
 
 ## Before the window
 The track choice, preferred stack and a rough time plan were discussed with an AI assistant and kept in
@@ -44,6 +44,9 @@ private notes. No repository or code existed. The workspace held only those note
 - 12-23 C: no new packages. shadcn/ui needs Tailwind, which this project lacks, so it is left for the UI checkpoint to decide. Lucide would fit but nothing needs icons yet. TanStack Table and Playwright are not justified yet.
 - 12-23 C: `/api/status` reports the deployed commit (`RENDER_GIT_COMMIT`), so a deployment can be confirmed without dashboard access.
 
+- 12-23 D: totals are computed in `Domain/PipelineSummary` and served by `GET /api/pipeline`, manager only. Empty stages are listed; Closed and Fell Through are shown but left out of totals.
+- 12-23 D, interpretation by the assistant, for owner review: the manager's list is every Act now or Watch deal (overdue, no next step, stale or stuck), not only deals past the stuck limit.
+
 ## Verification
 - Connection string fix: 15 tests pass; container started from a URI against local PostgreSQL, `/healthz` ok, 30 deals.
 - Official `properties.json` (30 records) and templates downloaded; tests import it and check P001 values.
@@ -75,6 +78,12 @@ private notes. No repository or code existed. The workspace held only those note
 - The first failed deploy may have logged the database password: the local reproduction showed it in the exception message when the URI has a query string, which Neon's copied string normally does. Unconfirmed. Rotation is proposed and waits for the owner.
 - Later on 12-23 the owner reset the Neon password and updated Render (reported by the owner; no secret seen by the assistant). This commit's deploy is used to confirm a fresh instance can connect.
 - Confirmed: commit `5439039` went live with the database connected, and deal 15's history was unchanged. That the old password no longer works was not tested.
+
+### Checkpoint D (local)
+- `dotnet test`: 108 passed. `npm run build` passed.
+- Docker image against local PostgreSQL: count and value for all 7 stages matched a separately written SQL query; flagged counts matched the deal list (12); agent 403, no user 400.
+- Browser at 375 px as manager: table inside the viewport, 12 flagged cards, history opens with no forms, All deals shows 30. No console errors.
+- Not yet verified: production.
 
 ### Limitations after C
 - The open deal and demo user are not in the URL: a reload returns to Daniel's Today list, and the phone's back button leaves the app.
