@@ -3,7 +3,7 @@
 Running record, written as things happen. Source for the one-page AI log and decision log.
 
 ## Current state
-Checkpoint B complete: deployed at https://deal-pipeline-tlxm.onrender.com and verified. Persistence across a Render redeploy is still to be checked, once Checkpoint C can write data. Next: Checkpoint C (agent workflow).
+Checkpoint C (agent workflow) implemented and deployed. Awaiting owner review. Next: Checkpoint D (manager view), not started.
 
 ## Before the window
 The track choice, preferred stack and a rough time plan were discussed with an AI assistant and kept in
@@ -15,6 +15,7 @@ private notes. No repository or code existed. The workspace held only those note
 | 12-23, from 09:52 | Claude Code desktop, Claude Sonnet 5.6 | Checkpoint A |
 | 12-23, 09:52 to 09:54 | Two `web-fetch` subagents | Reading the challenge repo; Render and Neon free-tier pages |
 | 12-23, after plan approval | Claude Code desktop, Claude Sonnet 5.6, medium effort | Checkpoint B |
+| 12-23, afternoon | Claude Code desktop, Claude Sonnet 5.6; one `web-fetch` subagent | Checkpoint C; rereading the challenge spec |
 
 ## Log (2026-12-23, CST)
 - 09:45 Build window starts (declared by owner).
@@ -36,6 +37,13 @@ private notes. No repository or code existed. The workspace held only those note
 - 12-23 Owner chose a private GitHub repo for now; it must be made public or shared before submission.
 - 12-23 Accept both `postgresql://` URIs and `Host=...` strings; configuration errors never repeat the value.
 
+- 12-23 C: rules live in `Domain/` (`Workflow`, `AttentionRules`, `Access`). The API sends the allowed moves and what each needs, so the React app keeps no copy of the rules.
+- 12-23 C: attention is computed on read, so it cannot go out of date and needs no scheduled job.
+- 12-23 C: `Stage` is an EF concurrency token (with an empty migration to record it), so two simultaneous moves cannot both save. Two simultaneous next-step edits: last one wins.
+- 12-23 C, interpretations made by the assistant, for owner review: a new offer needs an amount; stepping back from Negotiating keeps the one on file; the amount cannot be changed in other stages. Notes are allowed on finished deals. Another agent's deal returns 404, the manager writing returns 403. Note, next step and reason are capped at 2000, 200 and 500 characters.
+- 12-23 C: no new packages. shadcn/ui needs Tailwind, which this project lacks, so it is left for the UI checkpoint to decide. Lucide would fit but nothing needs icons yet. TanStack Table and Playwright are not justified yet.
+- 12-23 C: `/api/status` reports the deployed commit (`RENDER_GIT_COMMIT`), so a deployment can be confirmed without dashboard access.
+
 ## Verification
 - Connection string fix: 15 tests pass; container started from a URI against local PostgreSQL, `/healthz` ok, 30 deals.
 - Official `properties.json` (30 records) and templates downloaded; tests import it and check P001 values.
@@ -48,7 +56,26 @@ private notes. No repository or code existed. The workspace held only those note
 - 12-23 Live checks after the fix: `/healthz` 200; `/api/status` database connected, 3 agents, 30 properties, 30 deals; Daniel 24, Jordan 6, manager 30; no demo header 400; unknown API route 404; 375 px view with no horizontal scroll or console errors.
 - 12-23 Not verified: Render logs were not read (the Render plugin is enabled on the account but its tools were not loaded in this session), and whether the failed deploy logged the database password.
 
+### Checkpoint C (local)
+- `dotnet test`: 102 passed (every stage pair, each attention limit at its boundary, morning order, access rules). `npm run build` passed.
+- Docker image against local PostgreSQL: a scripted run of 31 API checks passed, including refusals leaving history unchanged and 8 simultaneous moves producing one save. The script is not committed.
+- Replaced the app container and restarted PostgreSQL: a changed deal's detail was byte-identical.
+- Fresh database: all migrations applied and 30 deals seeded. The one `fail:` log line is EF probing for its migrations table.
+- Browser at 375 px: stage move, note, a refused move from an outdated screen, manager read-only view; page width 375, no horizontal scroll.
+- Not checked in the browser: saving through the next-step form (covered by the API run), closing and reviving through the UI, keyboard-only use, screen reader.
+
+### Checkpoint C (production)
+- Commit `5510f71` confirmed live through `/api/status`; database connected, 3 agents, 30 properties, 30 deals.
+- Refused on production with no history change: other agent 404, manager 403, skipping to Closed 400, missing next step 400.
+- Deal 15 (8074 Cedar Ave, synthetic): added a note, set a next step, moved Negotiating to Under Contract. Still shown in the live UI after a page reload.
+
+### Limitations after C
+- The open deal and demo user are not in the URL: a reload returns to Daniel's Today list, and the phone's back button leaves the app.
+- No pagination; history loads in full.
+- No API tests in `dotnet test`; endpoint behaviour was checked by the script run only.
+
 ## AI mistakes caught
+- The first 409 message said "Reload and try again" although the screen had already reloaded itself. Seen in the browser check, reworded.
 - Read configuration only as `Host=...` and told the owner to use that form, without handling the `postgresql://` URI that Neon shows by default. The first deploy crashed. Local tests used only the `Host=...` form, so they missed it.
 - Added the Npgsql EF package without a version; it resolved to 11.0.0, which needs .NET 11. Restore failed; pinned to 10.x.
 - First version pins mismatched EF Core patch versions, causing build warnings in the test project. Aligned.
