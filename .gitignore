@@ -1,0 +1,12 @@
+bin/
+obj/
+node_modules/
+dist/
+wwwroot/
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+*.user
+.vs/
+.claude/settings.local.json
