@@ -1,6 +1,6 @@
 # Checkpoint E: tests, review, mobile and persistence QA
 
-Run on 2026-12-23 against production commit `dc3d2bf`. Status: waiting for owner review.
+Run on 2026-12-23 against production commit `dc3d2bf`. Status: approved by the owner on 2026-12-23.
 
 Destructive actions were tested on a separate, freshly seeded local database (`dealpipeline_e`).
 Production was only read, or sent requests that must be refused.

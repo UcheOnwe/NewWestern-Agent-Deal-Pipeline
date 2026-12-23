@@ -3,7 +3,7 @@
 Running record, written as things happen. Source for the one-page AI log and decision log.
 
 ## Current state
-Checkpoint D approved and tagged. The UI redesign was approved by the owner on 2026-12-23, merged and deployed. Checkpoint E is complete and deployed (`dc3d2bf`), waiting for owner review; see `docs/CHECKPOINT_E.md`. Next: Checkpoint F (README, AI log, decision log, transcripts, video).
+Checkpoint D approved and tagged. The UI redesign was approved by the owner on 2026-12-23, merged and deployed. Checkpoint E (`dc3d2bf`) was approved and tagged on 2026-12-23; application development is complete. See `docs/CHECKPOINT_E.md`. Next: Checkpoint F (README, AI log, decision log, transcripts, video).
 
 ## Before the window
 The track choice, preferred stack and a rough time plan were discussed with an AI assistant and kept in
