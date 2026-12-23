@@ -3,7 +3,7 @@
 Running record, written as things happen. Source for the one-page AI log and decision log.
 
 ## Current state
-Checkpoint C (agent workflow) implemented and deployed. Awaiting owner review. Next: Checkpoint D (manager view), not started.
+Checkpoint C (agent workflow) implemented, deployed and approved by the owner on 2026-12-23. Next: Checkpoint D (manager view), not started.
 
 ## Before the window
 The track choice, preferred stack and a rough time plan were discussed with an AI assistant and kept in
