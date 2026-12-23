@@ -74,6 +74,7 @@ private notes. No repository or code existed. The workspace held only those note
 - The Render plugin's MCP server is installed but not authenticated, so it is not operational. No Render logs were read.
 - The first failed deploy may have logged the database password: the local reproduction showed it in the exception message when the URI has a query string, which Neon's copied string normally does. Unconfirmed. Rotation is proposed and waits for the owner.
 - Later on 12-23 the owner reset the Neon password and updated Render (reported by the owner; no secret seen by the assistant). This commit's deploy is used to confirm a fresh instance can connect.
+- Confirmed: commit `5439039` went live with the database connected, and deal 15's history was unchanged. That the old password no longer works was not tested.
 
 ### Limitations after C
 - The open deal and demo user are not in the URL: a reload returns to Daniel's Today list, and the phone's back button leaves the app.
