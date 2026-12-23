@@ -21,4 +21,4 @@ For frontend hot reload, also run `npm --prefix web run dev`.
 
 ## Deployment
 `Dockerfile` and `render.yaml` (Render free web service) with Neon free PostgreSQL.
-One environment variable: `ConnectionStrings__Default`, in Npgsql `Host=...;Database=...` form.
+One environment variable: `ConnectionStrings__Default`, either a `postgresql://` URI or Npgsql `Host=...;Database=...` form.

@@ -1,17 +1,11 @@
 using DealPipeline.Api.Api;
 using DealPipeline.Api.Data;
 using Microsoft.EntityFrameworkCore;
-using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var connectionString = builder.Configuration.GetConnectionString("Default");
-if (string.IsNullOrWhiteSpace(connectionString))
-    throw new InvalidOperationException("Set the ConnectionStrings__Default environment variable.");
-
-// Password authentication only. Turning GSS off avoids a missing Kerberos library error in the container.
-var database = new NpgsqlConnectionStringBuilder(connectionString) { GssEncryptionMode = GssEncryptionMode.Disable };
-builder.Services.AddDbContext<AppDbContext>(o => o.UseNpgsql(database.ConnectionString));
+var connectionString = DatabaseConnection.Normalize(builder.Configuration.GetConnectionString("Default"));
+builder.Services.AddDbContext<AppDbContext>(o => o.UseNpgsql(connectionString));
 builder.Services.AddProblemDetails();
 
 // Render supplies the port to listen on.
