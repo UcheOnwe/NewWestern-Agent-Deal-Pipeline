@@ -3,7 +3,7 @@
 Running record, written as things happen. Source for the one-page AI log and decision log.
 
 ## Current state
-Checkpoint C approved and tagged. Checkpoint D (manager view) built and verified locally on `feat/manager-view`; not committed or deployed, awaiting owner review.
+Checkpoint C approved and tagged. Checkpoint D (manager view) deployed and verified. The owner approved deploying it; the checkpoint itself is not yet tagged. Next: Checkpoint E (review, mobile and persistence QA).
 
 ## Before the window
 The track choice, preferred stack and a rough time plan were discussed with an AI assistant and kept in
@@ -83,7 +83,7 @@ private notes. No repository or code existed. The workspace held only those note
 - `dotnet test`: 108 passed. `npm run build` passed.
 - Docker image against local PostgreSQL: count and value for all 7 stages matched a separately written SQL query; flagged counts matched the deal list (12); agent 403, no user 400.
 - Browser at 375 px as manager: table inside the viewport, 12 flagged cards, history opens with no forms, All deals shows 30. No console errors.
-- Not yet verified: production.
+- Production (`08d39ed`): overview totals matched the live deal list (24 open, $5,027,500, 12 flagged); agent 403, no user 400, manager 200; manager screen showed the table and 12 flagged cards; deal 15's history unchanged.
 
 ### Limitations after C
 - The open deal and demo user are not in the URL: a reload returns to Daniel's Today list, and the phone's back button leaves the app.
