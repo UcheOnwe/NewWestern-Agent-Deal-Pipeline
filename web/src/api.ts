@@ -48,6 +48,13 @@ export type DealDetail = {
   history: { id: number; type: string; text: string; actor: string; at: string }[]
 }
 
+export type Pipeline = {
+  stages: { stage: string; count: number; value: number; flagged: number }[]
+  openCount: number
+  openValue: number
+  openFlagged: number
+}
+
 export class ApiError extends Error {
   constructor(message: string, readonly status: number) {
     super(message)

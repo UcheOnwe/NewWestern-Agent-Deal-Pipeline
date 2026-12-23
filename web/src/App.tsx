@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react'
 import { get, type Deal, type User } from './api'
 import DealDetail from './DealDetail'
 import DealList from './DealList'
+import Overview from './Overview'
 
 export default function App() {
   const [users, setUsers] = useState<User[]>([])
   const [userId, setUserId] = useState<number>()
   const [deals, setDeals] = useState<Deal[]>()
   const [dealId, setDealId] = useState<number>()
-  const [view, setView] = useState<'today' | 'pipeline'>('today')
+  const [view, setView] = useState<'home' | 'pipeline'>('home')
   const [error, setError] = useState<string>()
 
   const user = users.find((u) => u.id === userId)
@@ -63,21 +64,27 @@ export default function App() {
         <DealDetail key={`${userId}-${dealId}`} dealId={dealId} userId={userId} onBack={() => setDealId(undefined)} />
       ) : (
         <>
-          {/* The morning list belongs to an agent. The manager's overview is a later checkpoint. */}
-          {!isManager && (
-            <nav className="choices" aria-label="Views">
-              <button type="button" className="secondary" aria-pressed={view === 'today'} onClick={() => setView('today')}>
-                Today
-              </button>
-              <button type="button" className="secondary" aria-pressed={view === 'pipeline'} onClick={() => setView('pipeline')}>
-                Pipeline
-              </button>
-            </nav>
-          )}
+          {/* Home is the morning list for an agent and the overview for the manager. */}
+          <nav className="choices" aria-label="Views">
+            <button type="button" className="secondary" aria-pressed={view === 'home'} onClick={() => setView('home')}>
+              {isManager ? 'Overview' : 'Today'}
+            </button>
+            <button type="button" className="secondary" aria-pressed={view === 'pipeline'} onClick={() => setView('pipeline')}>
+              {isManager ? 'All deals' : 'Pipeline'}
+            </button>
+          </nav>
           {error && <p role="alert">Could not load data. {error}</p>}
           {!error && !deals && <p>Loading…</p>}
           {!error && deals && (
-            <DealList deals={deals} view={isManager ? 'pipeline' : view} showOwner={isManager} onOpen={setDealId} />
+            <>
+              {isManager && view === 'home' && userId && <Overview userId={userId} />}
+              <DealList
+                deals={deals}
+                view={view === 'pipeline' ? 'pipeline' : isManager ? 'flagged' : 'today'}
+                showOwner={isManager}
+                onOpen={setDealId}
+              />
+            </>
           )}
         </>
       )}

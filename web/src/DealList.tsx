@@ -1,16 +1,24 @@
 import type { Deal } from './api'
 import { LEVELS, STAGES, day, money, stageLabel } from './format'
 
-type Props = { deals: Deal[]; view: 'today' | 'pipeline'; showOwner: boolean; onOpen: (id: number) => void }
+type Props = {
+  deals: Deal[]
+  view: 'today' | 'flagged' | 'pipeline'
+  showOwner: boolean
+  onOpen: (id: number) => void
+}
 
 export default function DealList({ deals, view, showOwner, onOpen }: Props) {
   // The server already sorts by urgency, so filtering keeps that order.
   const groups: [title: string, deals: Deal[]][] =
     view === 'today'
       ? [['Needs you today', deals.filter((d) => d.attention.rank !== null)]]
-      : STAGES.map(([stage, label]) => [label, deals.filter((d) => d.stage === stage)])
+      : view === 'flagged'
+        ? [['Stuck or slipping', deals.filter((d) => d.attention.level === 'ActNow' || d.attention.level === 'Watch')]]
+        : STAGES.map(([stage, label]) => [label, deals.filter((d) => d.stage === stage)])
 
   if (view === 'today' && groups[0][1].length === 0) return <p>Nothing needs you today.</p>
+  if (view === 'flagged' && groups[0][1].length === 0) return <p>No deals are stuck or slipping.</p>
 
   return groups
     .filter(([, inGroup]) => inGroup.length > 0)
@@ -29,7 +37,7 @@ export default function DealList({ deals, view, showOwner, onOpen }: Props) {
                 </span>
                 <span className="meta">
                   {d.sellerName} · {d.city} {d.state} · {money(d.value)}
-                  {view === 'today' && ` · ${stageLabel(d.stage)}`}
+                  {view !== 'pipeline' && ` · ${stageLabel(d.stage)}`}
                   {showOwner && ` · ${d.owner}`}
                 </span>
                 {d.attention.reasons.length > 0 && <span className="reasons">{d.attention.reasons.join(' · ')}</span>}

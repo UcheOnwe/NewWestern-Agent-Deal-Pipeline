@@ -5,7 +5,7 @@ All people and deals are synthetic. The role switcher is a demo, not authenticat
 
 ## What it does
 Agents get a Today list (overdue first), move deals between stages, add notes and set dated next steps.
-The manager sees every deal and its history, read-only. Rules are in `src/DealPipeline.Api/Domain/`.
+The manager sees counts and value by stage, the stuck or slipping deals with reasons, and every deal's history, read-only. Rules are in `src/DealPipeline.Api/Domain/`.
 
 ## Running locally
 Needs .NET 10 SDK, Node 22 and Docker.

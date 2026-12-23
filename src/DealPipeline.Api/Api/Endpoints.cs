@@ -50,6 +50,24 @@ public static class Endpoints
             return Results.Ok(AttentionRules.InMorningOrder(deals, today).Select(x => Summary(x.Deal, x.Attention)));
         });
 
+        app.MapGet("/api/pipeline", async (HttpRequest request, AppDbContext db) =>
+        {
+            if (await CurrentUserAsync(request, db) is not { } user) return UnknownUser();
+            if (!Access.CanViewOverview(user))
+                return Results.Problem("Only the manager can see the pipeline overview.", statusCode: 403);
+
+            var deals = await db.Deals.AsNoTracking().Include(d => d.Property).ToListAsync();
+            var summary = PipelineSummary.From(deals, BusinessClock.Today(DateTime.UtcNow));
+
+            return Results.Ok(new
+            {
+                Stages = summary.Stages.Select(s => new { Stage = s.Stage.ToString(), s.Count, s.Value, s.Flagged }),
+                summary.OpenCount,
+                summary.OpenValue,
+                summary.OpenFlagged,
+            });
+        });
+
         app.MapGet("/api/deals/{id:int}", async (int id, HttpRequest request, AppDbContext db) =>
         {
             if (await CurrentUserAsync(request, db) is not { } user) return UnknownUser();

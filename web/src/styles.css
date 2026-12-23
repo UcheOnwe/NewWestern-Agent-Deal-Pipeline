@@ -43,4 +43,10 @@ button.card { display: grid; gap: 0.15rem; width: 100%; text-align: left; color:
 .reasons { font-weight: 600; font-size: 0.9rem; }
 .history li { display: grid; border-top: 1px solid #eceef2; padding-top: 0.5rem; }
 .entry { white-space: pre-line; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 700; margin-bottom: 0.25rem; }
+th, td { padding: 0.35rem 0.25rem; border-top: 1px solid #eceef2; text-align: right; }
+th:first-child { text-align: left; font-weight: 400; }
+thead th, tfoot th, tfoot td { font-weight: 700; }
+thead th { font-size: 0.85rem; color: #56617a; }
 summary { min-height: 44px; display: list-item; align-content: center; cursor: pointer; font-weight: 600; }
