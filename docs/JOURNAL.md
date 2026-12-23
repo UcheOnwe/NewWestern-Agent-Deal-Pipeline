@@ -3,7 +3,7 @@
 Running record, written as things happen. Source for the one-page AI log and decision log.
 
 ## Current state
-Checkpoint D approved and tagged. The UI redesign was approved by the owner on 2026-12-23, merged and deployed. Checkpoint E (`dc3d2bf`) was approved and tagged on 2026-12-23; application development is complete. See `docs/CHECKPOINT_E.md`. Next: Checkpoint F (README, AI log, decision log, transcripts, video).
+Checkpoint D approved and tagged. The UI redesign was approved by the owner on 2026-12-23, merged and deployed. Checkpoint E (`dc3d2bf`) was approved and tagged on 2026-12-23; application development is complete. See `docs/CHECKPOINT_E.md`. Next: Checkpoint F (README, AI log, decision log, transcripts, video). Submission documents are final apart from ChatGPT and Gemini histories and the video.
 
 ## Before the window
 The track choice, preferred stack and a rough time plan were discussed with an AI assistant and kept in
@@ -114,6 +114,15 @@ private notes. No repository or code existed. The workspace held only those note
 - The open deal and demo user are not in the URL: a reload returns to Daniel's Today list, and the phone's back button leaves the app.
 - No pagination; history loads in full.
 - No API tests in `dotnet test`; endpoint behaviour was checked by the script run only.
+
+### Submission documentation (after checkpoint E)
+- README rewritten; `docs/AI_LOG.md` and `docs/DECISION_LOG.md` drafted from the journal and Git history, with items needing the owner marked. Not committed, waiting for owner review.
+- Audit: no real credentials in tracked files or history (the connection strings found are fake test values); `npm audit` and `dotnet list package --vulnerable` reported none. Commit author email is visible in history. The repository is still private.
+- Redacted transcript copies and the submission checklist are kept outside Git.
+- Owner supplied tool roles (ChatGPT, Gemini, Stitch, Claude Code; no Codex), their own contributions and problem statement. Approved about 3.5 focused hours as provisional at 16:50, excluding unaccounted ChatGPT and Gemini work.
+- Owner decided the repository stays private until the final submission review.
+- Owner confirmed applicant details (matched against the resume and GitHub) and the next-week order. Documentation committed and pushed to the private repository. Video handoff: `docs/VIDEO_HANDOFF.md`.
+- Stitch screens and design system added to `docs/ai-history/stitch/` as the required history for that tool; the raw zip and HTML stay outside Git. ChatGPT and Gemini histories are still to be supplied: neither was signed in to the built-in browser and no local export was found.
 
 ## AI mistakes caught
 - UI review reported that focus stayed in the deal panel, having tested only opening and closing. Checkpoint E found it dropped out after every save.
