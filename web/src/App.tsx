@@ -86,7 +86,7 @@ export default function App() {
 
       <main>
         <div className="topbar">
-          <h1>{view === 'home' ? homeTitle : pipelineTitle}</h1>
+          <h1 tabIndex={-1}>{view === 'home' ? homeTitle : pipelineTitle}</h1>
           {user && <span className="chip accent">{isManager ? 'Manager view · read only' : 'Agent view'}</span>}
         </div>
         <div className="content">
@@ -115,6 +115,12 @@ export default function App() {
           onClose={() => {
             setDealId(undefined)
             reload()
+            // A saved change can move the row, so the browser cannot always return focus by itself.
+            requestAnimationFrame(() => {
+              if (document.activeElement !== document.body) return
+              const row = document.querySelector<HTMLElement>(`[data-deal="${dealId}"]`)
+              ;(row ?? document.querySelector<HTMLElement>('h1'))?.focus()
+            })
           }}
         />
       )}

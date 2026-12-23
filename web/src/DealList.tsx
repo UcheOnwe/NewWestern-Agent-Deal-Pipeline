@@ -109,7 +109,7 @@ export default function DealList({ deals, view, showOwner, onOpen }: Props) {
 
 function DealRow({ deal: d, showOwner, onOpen }: { deal: Deal; showOwner: boolean; onOpen: (id: number) => void }) {
   return (
-    <button type="button" className={`deal ${d.attention.level}`} onClick={() => onOpen(d.id)}>
+    <button type="button" data-deal={d.id} className={`deal ${d.attention.level}`} onClick={() => onOpen(d.id)}>
       <span className="c-property">
         <strong>{d.address}</strong>
         <span className="sub">

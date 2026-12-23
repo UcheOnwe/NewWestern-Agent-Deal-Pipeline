@@ -67,7 +67,10 @@ async function request<T>(path: string, demoUserId?: number, init: RequestInit =
   if (demoUserId) headers['X-Demo-User'] = String(demoUserId)
   if (init.body) headers['Content-Type'] = 'application/json'
 
-  const response = await fetch(path, { ...init, headers })
+  const response = await fetch(path, { ...init, headers }).catch((e: Error) => {
+    if (e.name === 'AbortError') throw e
+    throw new Error('Cannot reach the server. Check your connection and try again.')
+  })
   if (!response.ok) {
     // The API answers with problem details; fall back to the status code if it did not.
     const problem = (await response.json().catch(() => null)) as { detail?: string } | null

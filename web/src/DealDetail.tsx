@@ -37,6 +37,12 @@ export default function DealDetail({ dealId, userId, onChanged, onClose }: Props
     if (!dialog.current?.open) dialog.current?.showModal()
   }, [])
 
+  // Saving disables or replaces the button that had focus. Put focus on the result, not the page behind.
+  useEffect(() => {
+    if (!busy && (error || saved) && !dialog.current?.contains(document.activeElement))
+      dialog.current?.querySelector<HTMLElement>('.feedback')?.focus()
+  }, [busy, error, saved])
+
   const save: Save = async (method, action, body, done) => {
     setBusy(true)
     setError(undefined)
@@ -99,7 +105,7 @@ function DealPanel({ detail, error, saved, busy, save }: PanelProps) {
       </div>
 
       {/* One message area outside the scrolling part, so feedback is announced and stays visible. */}
-      <div className="feedback" aria-live="polite">
+      <div className="feedback" aria-live="polite" tabIndex={-1}>
         {error && <p className="error">{error}</p>}
         {saved && <p className="saved">{saved}</p>}
       </div>
