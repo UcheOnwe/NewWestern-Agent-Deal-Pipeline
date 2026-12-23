@@ -20,6 +20,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     {
         model.Entity<Deal>(deal =>
         {
+            // Two moves from the same stage cannot both be saved.
+            deal.Property(d => d.Stage).IsConcurrencyToken();
             deal.Ignore(d => d.IsOpen);
             deal.Ignore(d => d.Value);
             deal.HasIndex(d => d.PropertyId).IsUnique();
