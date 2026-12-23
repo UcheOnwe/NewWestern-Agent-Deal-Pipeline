@@ -3,7 +3,7 @@
 Running record, written as things happen. Source for the one-page AI log and decision log.
 
 ## Current state
-Checkpoint B: first Render deploy failed at startup; fix pushed. Public URL, health and database not yet verified.
+Checkpoint B complete: deployed at https://deal-pipeline-tlxm.onrender.com and verified. Persistence across a Render redeploy is still to be checked, once Checkpoint C can write data. Next: Checkpoint C (agent workflow).
 
 ## Before the window
 The track choice, preferred stack and a rough time plan were discussed with an AI assistant and kept in
@@ -45,6 +45,8 @@ private notes. No repository or code existed. The workspace held only those note
 - `dotnet run` path with development settings connects to the compose database.
 - 375 px browser view: no horizontal scroll, no console errors.
 - Not yet verified: Render and Neon accounts, the public URL, persistence after a Render redeploy.
+- 12-23 Live checks after the fix: `/healthz` 200; `/api/status` database connected, 3 agents, 30 properties, 30 deals; Daniel 24, Jordan 6, manager 30; no demo header 400; unknown API route 404; 375 px view with no horizontal scroll or console errors.
+- 12-23 Not verified: Render logs were not read (the Render plugin is enabled on the account but its tools were not loaded in this session), and whether the failed deploy logged the database password.
 
 ## AI mistakes caught
 - Read configuration only as `Host=...` and told the owner to use that form, without handling the `postgresql://` URI that Neon shows by default. The first deploy crashed. Local tests used only the `Host=...` form, so they missed it.
