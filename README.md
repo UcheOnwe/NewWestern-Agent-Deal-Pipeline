@@ -3,6 +3,10 @@
 New Western intern build challenge, Track 2 (Agent Deal Pipeline). Work in progress: see `docs/PLAN.md`.
 All people and deals are synthetic. The role switcher is a demo, not authentication.
 
+## What it does
+Agents get a Today list (overdue first), move deals between stages, add notes and set dated next steps.
+The manager sees every deal and its history, read-only. Rules are in `src/DealPipeline.Api/Domain/`.
+
 ## Running locally
 Needs .NET 10 SDK, Node 22 and Docker.
 

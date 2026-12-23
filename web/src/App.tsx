@@ -1,23 +1,18 @@
 import { useEffect, useState } from 'react'
 import { get, type Deal, type User } from './api'
-
-const STAGES: [key: string, label: string][] = [
-  ['Lead', 'Lead'],
-  ['Evaluating', 'Evaluating'],
-  ['OfferMade', 'Offer made'],
-  ['Negotiating', 'Negotiating'],
-  ['UnderContract', 'Under contract'],
-  ['Closed', 'Closed'],
-  ['FellThrough', 'Fell through'],
-]
-
-const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+import DealDetail from './DealDetail'
+import DealList from './DealList'
 
 export default function App() {
   const [users, setUsers] = useState<User[]>([])
   const [userId, setUserId] = useState<number>()
   const [deals, setDeals] = useState<Deal[]>()
+  const [dealId, setDealId] = useState<number>()
+  const [view, setView] = useState<'today' | 'pipeline'>('today')
   const [error, setError] = useState<string>()
+
+  const user = users.find((u) => u.id === userId)
+  const isManager = user?.role === 'Manager'
 
   useEffect(() => {
     get<User[]>('/api/users')
@@ -28,10 +23,10 @@ export default function App() {
       .catch((e: Error) => setError(e.message))
   }, [])
 
+  // Reload whenever the list comes back on screen, so it reflects changes made on a deal.
   useEffect(() => {
-    if (!userId) return
+    if (!userId || dealId) return
     const request = new AbortController()
-    setDeals(undefined)
     setError(undefined)
     get<Deal[]>('/api/deals', userId, request.signal)
       .then(setDeals)
@@ -39,15 +34,21 @@ export default function App() {
         if (!request.signal.aborted) setError(e.message)
       })
     return () => request.abort()
-  }, [userId])
+  }, [userId, dealId])
+
+  function viewAs(id: number) {
+    setDeals(undefined)
+    setDealId(undefined)
+    setUserId(id)
+  }
 
   return (
     <main>
       <header>
         <h1>Deal Pipeline</h1>
-        <label>
-          Demo view as{' '}
-          <select value={userId ?? ''} onChange={(e) => setUserId(Number(e.target.value))}>
+        <label className="inline">
+          Demo view as
+          <select value={userId ?? ''} onChange={(e) => viewAs(Number(e.target.value))}>
             {users.map((u) => (
               <option key={u.id} value={u.id}>
                 {u.name} ({u.role.toLowerCase()})
@@ -58,35 +59,28 @@ export default function App() {
       </header>
       <p className="notice">Demo only: this switcher is not a sign-in. All people and deals are synthetic.</p>
 
-      {error && <p role="alert">Could not load data. {error}</p>}
-      {!error && !deals && <p>Loading…</p>}
-      {deals &&
-        STAGES.map(([stage, label]) => {
-          const inStage = deals.filter((d) => d.stage === stage)
-          if (inStage.length === 0) return null
-          return (
-            <section key={stage}>
-              <h2>
-                {label} ({inStage.length})
-              </h2>
-              <ul>
-                {inStage.map((d) => (
-                  <li key={d.id}>
-                    <strong>{d.address}</strong>, {d.city} {d.state}
-                    <div>
-                      {d.sellerName} · {money.format(d.value)} · {d.owner}
-                    </div>
-                    {d.nextStep && (
-                      <div>
-                        Next: {d.nextStep} ({d.nextStepDue})
-                      </div>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
-        })}
+      {dealId && userId ? (
+        <DealDetail key={`${userId}-${dealId}`} dealId={dealId} userId={userId} onBack={() => setDealId(undefined)} />
+      ) : (
+        <>
+          {/* The morning list belongs to an agent. The manager's overview is a later checkpoint. */}
+          {!isManager && (
+            <nav className="choices" aria-label="Views">
+              <button type="button" className="secondary" aria-pressed={view === 'today'} onClick={() => setView('today')}>
+                Today
+              </button>
+              <button type="button" className="secondary" aria-pressed={view === 'pipeline'} onClick={() => setView('pipeline')}>
+                Pipeline
+              </button>
+            </nav>
+          )}
+          {error && <p role="alert">Could not load data. {error}</p>}
+          {!error && !deals && <p>Loading…</p>}
+          {!error && deals && (
+            <DealList deals={deals} view={isManager ? 'pipeline' : view} showOwner={isManager} onOpen={setDealId} />
+          )}
+        </>
+      )}
     </main>
   )
 }
