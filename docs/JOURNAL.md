@@ -3,7 +3,7 @@
 Running record, written as things happen. Source for the one-page AI log and decision log.
 
 ## Current state
-Checkpoint B in progress. Plan approved with adjustments (see PLAN status line).
+Checkpoint B: foundation built and verified locally. Not yet pushed or deployed (needs GitHub repo, Neon and Render). Next: deploy, then Checkpoint C (agent workflow).
 
 ## Before the window
 The track choice, preferred stack and a rough time plan were discussed with an AI assistant and kept in
@@ -14,6 +14,7 @@ private notes. No repository or code existed. The workspace held only those note
 |---|---|---|
 | 12-23, from 09:52 | Claude Code desktop, Claude Sonnet 5.6 | Checkpoint A |
 | 12-23, 09:52 to 09:54 | Two `web-fetch` subagents | Reading the challenge repo; Render and Neon free-tier pages |
+| 12-23, after plan approval | Claude Code desktop, Claude Sonnet 5.6, medium effort | Checkpoint B |
 
 ## Log (2026-12-23, CST)
 - 09:45 Build window starts (declared by owner).
@@ -26,12 +27,25 @@ private notes. No repository or code existed. The workspace held only those note
 ## Decisions
 - 12-23 Owner approved the plan; deferred demo reset; role switcher labelled demo; no alerts on closed or fallen deals.
 - 12-23 Owner chose Claude Sonnet at medium effort for Checkpoint B.
+- 12-23 .NET 10 and EF Core 10 with Npgsql; package versions pinned.
+- 12-23 Seed invents a second agent (Jordan) and fixed per-deal stages and dates; property values come unchanged from the official file.
+- 12-23 Local database on port 5439 with no password, bound to this machine only (5433 was taken).
+- 12-23 `/healthz` skips the database so health checks do not keep Neon awake.
 
 ## Verification
-- Not yet verified: seed data values against the raw file; Render and Neon accounts.
+- Official `properties.json` (30 records) and templates downloaded; tests import it and check P001 values.
+- `dotnet build`: 0 warnings, 0 errors. `dotnet test`: 7 passed. `npm run build` (type check and Vite): passed.
+- Docker image builds. Container against PostgreSQL 17: 3 agents, 30 properties, 30 deals; Daniel 24, Jordan 6, manager 30; no demo header 400; unknown API route 404.
+- Persistence: edited a seller name in SQL, replaced the app container and restarted the database; the edit remained and counts did not change. Test edit then reverted.
+- `dotnet run` path with development settings connects to the compose database.
+- 375 px browser view: no horizontal scroll, no console errors.
+- Not yet verified: Render and Neon accounts, the public URL, persistence after a Render redeploy.
 
 ## AI mistakes caught
-None recorded yet.
+- Added the Npgsql EF package without a version; it resolved to 11.0.0, which needs .NET 11. Restore failed; pinned to 10.x.
+- First version pins mismatched EF Core patch versions, causing build warnings in the test project. Aligned.
+- Assumed port 5433 was free; another container held it.
+- The build passed, but container logs showed a missing Kerberos library error and a port override warning. Both fixed and logs rechecked.
 
 ## Transcripts
 - 09:55 Export tested with the desktop app's session export: it writes a local zip holding the conversation and subagent transcripts.

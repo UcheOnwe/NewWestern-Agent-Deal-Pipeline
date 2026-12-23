@@ -1,0 +1,10 @@
+**
+!src/
+!data/properties.json
+!web/
+**/bin/
+**/obj/
+**/node_modules/
+**/wwwroot/
+**/appsettings.Development.json
+**/.env*

@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: deal-pipeline
+    runtime: docker
+    plan: free
+    branch: main
+    healthCheckPath: /healthz
+    envVars:
+      - key: ConnectionStrings__Default
+        sync: false # entered in the Render dashboard, never committed

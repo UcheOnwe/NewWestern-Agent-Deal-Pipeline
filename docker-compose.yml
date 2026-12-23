@@ -1,0 +1,13 @@
+# Local development database only. No password: it accepts connections from this machine alone.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+      POSTGRES_DB: dealpipeline
+    ports:
+      - "127.0.0.1:5439:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+volumes:
+  dbdata:
