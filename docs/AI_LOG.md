@@ -5,9 +5,10 @@
 | Tool | Used for |
 |---|---|
 | ChatGPT | My technical planning partner, independent reviewer and engineering mentor: architecture, checkpoint results, implementation decisions, deployment, security, UI/UX and verification evidence |
-| Claude Code desktop, Claude Sonnet 5.6 | Repository implementation, automated tests, deployment verification, debugging and documentation. Short-lived subagents read web pages. |
+| Claude Code desktop, Claude Sonnet 5.6 | Repository implementation, automated tests, deployment verification, debugging, documentation, and producing the walkthrough video around my recorded voice. Short-lived subagents read web pages. |
 | Gemini | External research: real estate CRM usability, agent pain points, professional design references and free frontend tooling |
 | Google Stitch | Four cohesive UI concepts and a design system that informed the final redesign |
+| Whisper (run locally), Playwright, FFmpeg | Video only: timing my narration, recording the live app, editing. The voice is mine, cleaned up, with one stumble cut |
 
 **How they fit together:** ChatGPT for strategy and review, Gemini for research, Stitch for design direction, Claude Code for building and proving it. I directed each step and approved each checkpoint.
 
@@ -45,7 +46,7 @@ I would not blindly trust AI-generated business logic, security-sensitive change
 
 ## Full history
 
-- **Claude Code:** redacted transcripts of all three sessions, with a list of redactions, attached to the submission.
+- **Claude Code:** redacted transcripts of all four sessions, with a list of redactions, attached to the submission.
 - **Google Stitch:** [exported screens and design system](ai-history/stitch/).
 - **ChatGPT and Gemini:** share links or exports sent with the submission.
 

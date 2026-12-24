@@ -4,7 +4,7 @@ A deal pipeline that tells an acquisition agent what to do today and shows their
 
 **Live URL:** https://deal-pipeline-tlxm.onrender.com (no login; the first load after 15 idle minutes takes about a minute)  
 **Track:** 2, Agent Deal Pipeline (New Western intern build challenge)  
-**Video walkthrough:** _to be added_
+**Video walkthrough:** https://youtu.be/SZky9VzGzKY (unlisted, 4 min 19 s)
 
 All people and deals are synthetic. The "Demo view as" switcher is a demonstration aid, **not authentication**.
 
