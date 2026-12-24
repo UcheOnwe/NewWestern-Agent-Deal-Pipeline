@@ -3,7 +3,7 @@
 Running record, written as things happen. Source for the one-page AI log and decision log.
 
 ## Current state
-Checkpoint D approved and tagged. The UI redesign was approved by the owner on 2026-12-23, merged and deployed. Checkpoint E (`dc3d2bf`) was approved and tagged on 2026-12-23; application development is complete. See `docs/CHECKPOINT_E.md`. Next: Checkpoint F (README, AI log, decision log, transcripts, video). The video walkthrough was watched and approved by the owner, uploaded as unlisted (https://youtu.be/SZky9VzGzKY) and linked from the README. While recording it, one deal on the live app (1264 Willow Blvd) was moved to Negotiating. Outstanding: ChatGPT and Gemini histories, reviewer access to the private repository, and sending the submission.
+Checkpoint D approved and tagged. The UI redesign was approved by the owner on 2026-12-23, merged and deployed. Checkpoint E (`dc3d2bf`) was approved and tagged on 2026-12-23; application development is complete. See `docs/CHECKPOINT_E.md`. Next: Checkpoint F (README, AI log, decision log, transcripts, video). The video walkthrough was watched and approved by the owner, uploaded as unlisted (https://youtu.be/SZky9VzGzKY) and linked from the README. While recording it, one deal on the live app (1264 Willow Blvd) was moved to Negotiating. The owner approved making the repository public; it opens without signing in. Outstanding: ChatGPT and Gemini histories and sending the submission.
 
 ## Before the window
 The track choice, preferred stack and a rough time plan were discussed with an AI assistant and kept in
